@@ -25,5 +25,4 @@ export const ModSettings = {
     showQueuedPlayers: false,
     resolutionScale: 1,
     uwuifyMode: false,
-    tokenLogin: false
 };
