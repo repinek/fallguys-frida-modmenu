@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { AndroidUtils } from "../../android/AndroidUtils";
-import { StringPrereference } from "../../android/Preference";
+import { StringPreference } from "../../android/Preference";
 import { Logger } from "../../utils/Logger";
 import en from "./localization/en.json";
 import ru from "./localization/ru.json";
@@ -15,7 +15,7 @@ export class I18n {
 
     private static currentLanguage: string = "en";
 
-    static readonly languagePreference: StringPrereference = new StringPrereference("language");
+    static readonly languagePreference: StringPreference = new StringPreference("language");
 
     static init(): void {
         const preferredLanguage = this.languagePreference.read() || AndroidUtils.getSystemLanguage();

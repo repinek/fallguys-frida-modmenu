@@ -1,4 +1,4 @@
-import { StringPrereference } from "../../../android/Preference";
+import { StringPreference } from "../../../android/Preference";
 import { AssemblyHelper } from "../../../engine/AssemblyHelper";
 import { UnityUtils } from "../../../engine/UnityUtils";
 import { UnityWebRequest } from "../../../engine/wrappers/UnityWebRequest";
@@ -41,7 +41,7 @@ export class CatapultSpoof {
     private static clientDetails?: ClientDetails;
     private static targetPlatform: string;
 
-    static readonly platformPreference: StringPrereference = new StringPrereference("platform");
+    static readonly platformPreference: StringPreference = new StringPreference("platform");
 
     static init(): void {
         const CatapultServicesManager = AssemblyHelper.MTFGClient.class("FGClient.CatapultServices.CatapultServicesManager");
@@ -92,7 +92,7 @@ export class CatapultSpoof {
             catapultConfig.field("LoginServerHost").value = LoginServerHost;
             catapultConfig.field("GatewayServerHost").value = GatewayServerHost;
             Logger.debug(
-                `[Catapult::BuildCatapultConfig] Applied custom login and gateway server to ${Constants.CUSTOM_LOGIN_URL}, ${Constants.CUSTOM_GATEWAY_URL}`
+                `[Catapult::buildCatapultConfiHook] Applied custom login and gateway server to ${Constants.CUSTOM_LOGIN_URL}, ${Constants.CUSTOM_GATEWAY_URL}`
             );
         }
 
@@ -109,7 +109,7 @@ export class CatapultSpoof {
                 port = Constants.CUSTOM_ANALYTICS_PORT;
                 isSecure = Constants.IS_ANALYTICS_SECURE;
 
-                Logger.debug(`[Catapult] Applied custom analytics server to ${Constants.CUSTOM_ANALYTICS_URL}`);
+                Logger.debug(`[Catapult:webSocketNetworkHostCtorHook] Applied custom analytics server to ${Constants.CUSTOM_ANALYTICS_URL}`);
             }
         }
 
@@ -142,6 +142,7 @@ export class CatapultSpoof {
 
             if (clientDetails) {
                 this.clientDetails = clientDetails;
+                return;
             }
         }
 
