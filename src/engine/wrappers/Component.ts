@@ -11,12 +11,12 @@ export class Component extends Il2Cpp.Object {
         return (this._class ??= AssemblyHelper.CoreModule.class("UnityEngine.Component"));
     }
 
-    /** Wrapper over UnityEngine::Compontent::get_gameObject */
+    /** `UnityEngine.Component.get_gameObject` */
     get gameObject(): GameObject {
         return new GameObject(this.method<Il2Cpp.Object>("get_gameObject").invoke());
     }
 
-    /** Wrapper over UnityEngine::Compontent::get_transform */
+    /** `UnityEngine.Component.get_transform` */
     get transform(): Transform {
         return new Transform(this.method<Il2Cpp.Object>("get_transform").invoke());
     }
@@ -31,16 +31,13 @@ export class Transform extends Component {
         return (this._class ??= AssemblyHelper.CoreModule.class("UnityEngine.Transform"));
     }
 
+    /** `UnityEngine.Transform.get_position` */
     get position(): Vector3 {
         const value = this.method<Il2Cpp.ValueType>("get_position").invoke();
         return new Vector3(value.handle, value.type);
     }
 
-    /**
-     * Wrapper over UnityEngine::Transform::set_localScale
-     *
-     * @param scale UnityEngine::Vector3
-     */
+    /** `UnityEngine.Transform.set_localScale` */
     setLocalScale(scale: Vector3): void {
         this.method("set_localScale").invoke(scale);
     }

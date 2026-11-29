@@ -9,11 +9,7 @@ export class Resources {
         return (this._class ??= AssemblyHelper.CoreModule.class("UnityEngine.Resources"));
     }
 
-    /**
-     * Gets a list of all loaded objects of type `type`, including inactive objects
-     *
-     * @param type A `System.Type`, accessible through `.type.object`
-     */
+    /** `UnityEngine.Resources.FindObjectsOfTypeAll` */
     static findObjectsOfTypeAll(type: Il2Cpp.Object): Il2Cpp.Array<Il2Cpp.Object> {
         return this.class.method<Il2Cpp.Array<Il2Cpp.Object>>("FindObjectsOfTypeAll", 1).invoke(type);
     }

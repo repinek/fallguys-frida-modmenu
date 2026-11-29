@@ -2,9 +2,9 @@ import { Logger } from "../utils/Logger";
 
 export class UnityUtils {
     /**
-     * Wrapper over klass::get_Instance
+     * Wrapper around `klass::get_Instance`
      *
-     * @returns Instance, or undefined if the getter or instance is missing
+     * @returns The instance, or undefined if the getter is missing or returns null
      */
     static getInstance(klass: Il2Cpp.Class): Il2Cpp.Object | undefined {
         const instanceMethod = klass.tryMethod<Il2Cpp.Object>("get_Instance");
@@ -18,18 +18,18 @@ export class UnityUtils {
     }
 
     /**
-     * Wrapper over Il2Cpp.perform(block, "main")
+     * Wrapper around `Il2Cpp.perform(block, "main")`
      *
-     * From Java.scheduleOnMainThread you need call from main thread
+     * Use this for Unity calls from `Java.scheduleOnMainThread` callbacks
      */
     static runInMain<T>(block: () => T | Promise<T>): Promise<T> {
         return Il2Cpp.perform(block, "main");
     }
 
     /**
-     * Wrapper over klass.alloc(), .ctor(...parameters)
+     * Allocates an object with `klass.alloc()` and invokes `.ctor(...parameters)`
      *
-     * @param parameters args for .ctor()
+     * @param parameters Arguments passed to `.ctor()`
      */
     static createInstance(klass: Il2Cpp.Class, ...parameters: Il2Cpp.Parameter.Type[]): Il2Cpp.Object {
         const instance = klass.alloc();

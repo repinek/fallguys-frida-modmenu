@@ -39,11 +39,9 @@ export class System {
     }
 
     /** Wrapper over System.Collections.Generic.List<Il2Cpp.String> */
-    // TODO fix
+    // Maybe move it to own wrapper, idk
     static createStringList(items: string[]): Il2Cpp.Object {
-        const list = this.ListString.alloc();
-        list.method(".ctor").invoke();
-
+        const list = this.ListString.new();
         const Add = list.method("Add");
 
         for (const item of items) {

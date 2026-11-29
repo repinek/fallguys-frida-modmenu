@@ -1,11 +1,11 @@
 import Java from "frida-java-bridge";
 import { sharedPreferences } from "frida-java-menu";
 
-/** Class for managing String SharedPreferences */
+/** Class for managing a string value in SharedPreferences */
 export class StringPreference {
     constructor(private readonly key: string) {}
 
-    /** @returns undefined if no value present in sharedPreferences, else value */
+    /** @returns The stored value, or undefined if no value is present in SharedPreferences */
     read(): string | undefined {
         let value: string | undefined = undefined;
 

@@ -9,7 +9,7 @@ export class Vector3 extends Il2Cpp.ValueType {
         return (this._class ??= AssemblyHelper.CoreModule.class("UnityEngine.Vector3"));
     }
 
-    /** Creates a Vector3 value */
+    /** `UnityEngine.Vector3(float, float, float)` */
     static create(x: number, y: number, z: number): Vector3 {
         const instance = this.class.alloc();
         instance.method(".ctor", 3).invoke(x, y, z);
@@ -17,10 +17,12 @@ export class Vector3 extends Il2Cpp.ValueType {
         return new Vector3(value.handle, value.type);
     }
 
+    /** `UnityEngine.Vector3.y` */
     get y(): number {
         return this.field<number>("y").value;
     }
 
+    /** `UnityEngine.Vector3.y` */
     set y(value: number) {
         this.field<number>("y").value = value;
     }

@@ -2,24 +2,24 @@ import Java from "frida-java-bridge";
 
 import { Logger } from "../utils/Logger";
 
-// Use `Java.performNow` since we don't need access to app's classes
+// Use `Java.performNow` since we don't need access to the app's classes
 
 /**
  * This class wraps common Android operations
- * Each method already attached in Java VM, so you don't need to do it
+ * Each method attaches the current thread to the Java VM, so you don't need to do it manually
  */
 export class AndroidUtils {
     /** Exits the application with code 0 */
     static exitFromApp(): void {
         Java.performNow(() => {
-            Logger.debug(`[AndroidUtils::exitFromApp] Exiting from app`);
+            Logger.debug(`[AndroidUtils::exitFromApp] Exiting the app`);
             const System = Java.use("java.lang.System");
             System.exit(0);
         });
     }
 
     /**
-     * @returns system language (like, "en", "ru")
+     * @returns The system language code (such as "en" or "ru")
      */
     static getSystemLanguage(): string {
         let lang!: string;
@@ -29,14 +29,14 @@ export class AndroidUtils {
             lang = Locale.getDefault().getLanguage().toLowerCase();
         });
 
-        Logger.debug(`[AndroidUtils::getSystemLanguage] Got language from system: ${lang}`);
+        Logger.debug(`[AndroidUtils::getSystemLanguage] Got system language: ${lang}`);
         return lang;
     }
 
     /**
-     * Opens URL in default system browser
+     * Opens a URL in the default system browser
      *
-     * @param targetUrl URL to open
+     * @param targetUrl The URL to open
      */
     static openURL(targetUrl: string): void {
         Java.performNow(() => {
@@ -53,9 +53,9 @@ export class AndroidUtils {
     }
 
     /**
-     * Copies text in system clipboard
+     * Copies text to the system clipboard
      *
-     * @param text Text to copy
+     * @param text The text to copy
      */
     static copyToClipboard(text: string): void {
         Java.performNow(() => {
