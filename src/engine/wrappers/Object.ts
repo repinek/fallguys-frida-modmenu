@@ -2,7 +2,11 @@ import { AssemblyHelper } from "../AssemblyHelper";
 
 // This is taken from https://github.com/repinek/SonolusReverse/blob/9188c887daea7cf7c3cfa82b81b600ac3b24c199/src/engine/wrappers/Object.ts
 
-/** `UnityEngine.Object` */
+/*
+ * `UnityEngine.Object` - base class for all objects Unity can reference
+ *
+ * Only static methods are wrapped here
+ */
 // ts(2725): Class name cannot be `Object` when targeting ES5 and above with module NodeNext.
 // That's why it is named UEObject - Unity Engine Object
 // Not Il2Cpp.Object - this wraps the managed C# type

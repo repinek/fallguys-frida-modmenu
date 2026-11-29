@@ -1,7 +1,8 @@
 import { UnityUtils } from "../../../engine/UnityUtils";
 
-/** `MPG.Utility.Singleton` - Base class for singleton classes with a single instance */
+/** `FG.Common.Singleton<T>` - Base class for game singletons */
 export abstract class Singleton extends Il2Cpp.Object {
+    /** `FG.Common.Singleton<T>` */
     static get class(): Il2Cpp.Class {
         // return (this._class ??= AssemblyHelper.assembly.class("ClassName");
         throw new Error(`You must override class in ${this.name}`);

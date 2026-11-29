@@ -4,9 +4,11 @@ import { ClientGameStateView } from "./ClientGameStateView";
 import { ClientPlayerManager } from "./ClientPlayerManager";
 import { Singleton } from "./Singleton";
 
+/** `FGClient.GlobalGameStateClient` - Access to client game state */
 export class GlobalGameStateClient extends Singleton {
     protected static _class: Il2Cpp.Class | null = null;
 
+    /** `FGClient.GlobalGameStateClient` */
     static override get class(): Il2Cpp.Class {
         return (this._class ??= AssemblyHelper.MTFGClient.class("FGClient.GlobalGameStateClient"));
     }

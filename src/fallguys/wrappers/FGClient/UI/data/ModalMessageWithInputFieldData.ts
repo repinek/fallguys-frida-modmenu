@@ -10,7 +10,6 @@ import { ModalMessageData } from "./ModalMessageData";
  * but I'm too lazy & It's useless to implement
  */
 
-/** Wrapper over FGClient.UI.ModalMessageWithInputFieldData */
 export class ModalMessageWithInputFieldData extends ModalMessageData {
     private static _inputClass: Il2Cpp.Class;
 
@@ -42,11 +41,6 @@ export class ModalMessageWithInputFieldData extends ModalMessageData {
         this.instance.field("MessageAdditional").value = Il2Cpp.string(value);
     }
 
-    /**
-     * delegate ModalMessageClosedDelegate(bool wasOk, string input);
-     *
-     * @param callback Il2Cpp.delegate with System::Action infalted by System::Boolean and System::String
-     */
     set OnInputFieldModalClosed(callback: Il2Cpp.Object) {
         this.instance.field("OnInputFieldModalClosed").value = callback;
     }

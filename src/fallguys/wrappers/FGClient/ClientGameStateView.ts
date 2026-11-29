@@ -2,7 +2,7 @@ import { AssemblyHelper } from "../../../engine/AssemblyHelper";
 import { Logger } from "../../../utils/Logger";
 import { ClientGameManager } from "./ClientGameManager";
 
-/** Wrapper over `FGClient.ClientGameStateView` */
+/** `FGClient.ClientGameStateView` - Access to the current gameplay state */
 export class ClientGameStateView extends Il2Cpp.Object {
     protected static _class: Il2Cpp.Class | null = null;
 

@@ -7,15 +7,13 @@ import { ModalMessageWithInputFieldData } from "./data/ModalMessageWithInputFiel
 import { ModalMessageWithOptionSelectionData } from "./data/ModalMessageWithOptionSelectionData";
 
 /*
- * Wrapper over FGClient::UI::PopupManager
- * Easily extendable to add other popups
- *
  * About scaling:
- * I tried to just change transform::localScale, but it was useless
+ * I tried to just change UnityEngine.Transform.localScale, but it was useless
  * Game uses TweenOnPopup component which animates opening using DOTween
- * TweenOnPopup::ScaleUp calls DOScale, so we just hook DOScale and change endValue vector3
+ * TweenOnPopup.ScaleUp calls DOScale, so we just hook DOScale and change endValue vector3
  */
 
+/** `FGClient.UI.PopupManager` - Displays in-game modal popups */
 export class PopupManager {
     // Classes
     private static PopupManager: Il2Cpp.Class;
@@ -66,12 +64,6 @@ export class PopupManager {
 
     static show(ModalMessageWithOptionSelectionData: ModalMessageWithOptionSelectionData, scale?: number): void;
 
-    /**
-     * Shows in-game Popup (Modal Message)
-     *
-     * @param data Configuration object containing Title, Message, Buttons, etc. (use .create() to make one)
-     * @param scale (Optional) Custom size of popup
-     */
     static show(data: ModalMessageData | ModalMessageWithInputFieldData | ModalMessageWithOptionSelectionData, scale?: number): void {
         const ShowMethod = this.PopupManagerInstance!.method<boolean>("Show", 3).overload(
             "FGClient.UI.PopupInteractionType",

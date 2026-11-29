@@ -5,7 +5,6 @@ export enum LocaliseOption {
     NotLocalised = 1
 }
 
-/** Wrapper over FGClient::UI::ModalMessageBaseData */
 export abstract class ModalMessageBaseData {
     instance: Il2Cpp.Object;
 
@@ -29,7 +28,6 @@ export abstract class ModalMessageBaseData {
         this.instance.field("CancelTextOverrideId").value = Il2Cpp.string(value);
     }
 
-    /** kinda useless since we have localised Strings patch */
     set LocaliseOption(value: LocaliseOption) {
         const OptionEnum = AssemblyHelper.MTFGClient.class("FGClient.UI.UIModalMessage/LocaliseOption");
 
