@@ -32,7 +32,7 @@ export class Transform extends Component {
     }
 
     get position(): Vector3 {
-        const value = this.method<Il2Cpp.ValueType>("get_position").invoke()
+        const value = this.method<Il2Cpp.ValueType>("get_position").invoke();
         return new Vector3(value.handle, value.type);
     }
 
