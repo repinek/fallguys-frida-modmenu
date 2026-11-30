@@ -25,6 +25,7 @@ import { I18n } from "./mod/i18n/I18n";
 import { MenuBuilder } from "./mod/ui/MenuBuilder";
 import { UpdateChecker } from "./mod/utils/UpdateChecker";
 import { Logger } from "./utils/Logger";
+import { MenuPopups } from "./mod/ui/MenuPopups";
 
 function logBanner(): void {
     const { VERSION, ENV, FOR_GAME_VERSION } = ModPreferences;
@@ -50,7 +51,14 @@ function initGame(): void {
 
 function initMod(): void {
     I18n.init();
-    UpdateChecker.fetchLatestVersion();
+    // Check latest version and show popup if update is available
+    Il2Cpp.perform(() => UpdateChecker.fetchLatestVersion(), "main").then(() => {
+        if (UpdateChecker.latestVersion && UpdateChecker.latestVersion != ModPreferences.VERSION) {
+            MenuPopups.showUpdatePopup(UpdateChecker.latestVersion, UpdateChecker.latestChangelog);
+        }
+    }).catch(error => {
+        Logger.errorThrow(error, "[initMod] Failed to show update popup")
+    });
 
     // Init features
     // Network

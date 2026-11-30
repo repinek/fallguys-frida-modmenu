@@ -103,7 +103,7 @@ export class MenuPopups {
         PopupManager.show(data);
     }
 
-    static showUpdatePopup(version: string, changelogEntry: ChangelogEntry | undefined): void {
+    static showUpdatePopup(version: string, changelogEntry: ChangelogEntry | null): void {
         const data = ModalMessageData.create();
 
         const date = changelogEntry ? changelogEntry.date : I18n.t("update_utils.unknown_date");

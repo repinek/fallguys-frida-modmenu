@@ -33,7 +33,7 @@ export class UpdateChecker {
             request.dispose();
             Logger.info(`[UpdateChecker::checkVersion] Fetched the latest script version: ${json.scriptVersion}`);
         } catch (error) {
-            Logger.errorThrow(`[UpdateChecker::checkVersion] Failed to fetch the latest version: ${error}`);
+            Logger.errorThrow(error, `[UpdateChecker::checkVersion] Failed to fetch the latest version`);
         }
     }
 
