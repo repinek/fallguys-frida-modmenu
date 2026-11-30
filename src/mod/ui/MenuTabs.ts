@@ -273,7 +273,9 @@ export class MenuTabs {
         add(
             layout.button(
                 I18n.t("menu.functions.select_platform"),
-                MenuUtils.run(() => MenuPopups.showPlatformPopup())
+                MenuUtils.run(() => {
+                    MenuPopups.showPlatformPopup();
+                })
             )
         );
     }

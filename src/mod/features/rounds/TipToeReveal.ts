@@ -24,7 +24,7 @@ export class TipToeReveal {
 
         if (platforms.length === 0) {
             Logger.debug(`[TipToeManager::removeFakeTipToe] No TipToe`);
-            Logger.toast(I18n.t("rounds_toasts.no_tiptoe"), 0);
+            Logger.toast(I18n.t("toasts.game.no_tiptoe"), 0);
             return;
         }
 

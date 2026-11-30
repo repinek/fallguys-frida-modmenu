@@ -6,6 +6,7 @@ import { CharacterControllerData } from "../../../fallguys/wrappers/FG.Common/Ch
 import { GlobalGameStateClient } from "../../../fallguys/wrappers/FGClient/GlobalGameStateClient";
 import { Logger } from "../../../utils/Logger";
 import { ModSettings } from "../../data/ModSettings";
+import { I18n } from "../../i18n/I18n";
 import { InGameUtils } from "../../utils/InGameUtils";
 
 /*
@@ -98,7 +99,8 @@ export class CharacterPhysics {
         if (GlobalGameStateClient.instance?.gameStateView.isGamePlaying && InGameUtils.localCharacter) {
             InGameUtils.localCharacter.rigidBody.isKinematic = state;
         } else {
-            // not in game say it
+            Logger.debug("[CharacterPhysics::freezePlayer] Game or character not ready");
+            Logger.toast(I18n.t("toasts.game.not_ready"), 0);
         }
     }
 

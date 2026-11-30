@@ -30,7 +30,7 @@ export class DoorReveal {
             return;
         }
 
-        Logger.toast(I18n.t("rounds_toasts.no_doors"));
+        Logger.toast(I18n.t("toasts.game.no_doors"));
     }
 
     private static processDoors(doorClass: Il2Cpp.Class, methodName: string, methodShouldReturn: boolean): boolean {

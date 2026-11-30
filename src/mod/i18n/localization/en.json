@@ -64,14 +64,6 @@
             "credits": "Open Credits",
             "changelog": "Open Changelog",
             "based_on": "Based on: {0}"
-        },
-        "toasts": {
-            "no_overlay_permission": "Overlay permission is needed to show the menu",
-            "hide_button": "Hide",
-            "close_button": "Close",
-            "hide_callback": "Icon hidden",
-            "kill_callback": "Menu killed",
-            "on_locale_changed": "Changed mod menu language to {0}"
         }
     },
     "popups": {
@@ -103,22 +95,34 @@
             "ok": "Apply Platform"
         }
     },
-    "update_utils": {
-        "not_found": "Changelog for this version not found",
-        "unknown_date": "Unknown Date"
-    },
-    "game_toasts": {
-        "not_in_match": "You are not in a match!",
-        "match_info": "Round: {0}\nSeed: {1}\nEliminated: {2}",
-        "server_info": "Server: {0}:{1}\nPing: {2}ms"
-    },
-    "network_toasts": {
-        "signature_fetch_fail": "Failed to fetch server signature. Spoofing disabled.",
-        "queued_players": "Queued Players: {0}"
-    },
-    "rounds_toasts": {
-        "no_tiptoe": "No tip toe platforms found",
-        "no_doors": "No doors found"
+    "toasts": {
+        "menu": {
+            "no_overlay_permission": "Overlay permission is needed to show the menu",
+            "hide_button": "Hide",
+            "close_button": "Close",
+            "hide_callback": "Icon hidden",
+            "kill_callback": "Menu killed",
+            "on_locale_changed": "Changed mod menu language to {0}",
+            "platform_changed": "Platform selection saved. Restart the game to apply it"
+        },
+        "update": {
+            "not_found": "Changelog for this version not found",
+            "unknown_date": "Unknown Date"
+        },
+        "game": {
+            "not_in_match": "You are not in a match!",
+            "not_ready": "The round hasn't started yet or your character is unavailable",
+            "match_info": "Round: {0}\nSeed: {1}\nEliminated: {2}",
+            "server_info": "Server: {0}:{1}\nPing: {2}ms",
+            "no_finish": "No finish line or crown found",
+            "no_score": "No available bubbles or active buttons found",
+            "no_tiptoe": "No Tip Toe platforms found",
+            "no_doors": "No doors found"
+        },
+        "network": {
+            "signature_fetch_fail": "Failed to fetch server signature. Spoofing disabled.",
+            "queued_players": "Queued Players: {0}"
+        }
     },
     "platforms": {
         "android_ega": "Android",

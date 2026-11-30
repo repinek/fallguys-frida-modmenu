@@ -6,6 +6,7 @@ import { COMMON_ScoringBubble } from "../../../fallguys/wrappers/Levels/Progress
 import { SpawnableCollectable } from "../../../fallguys/wrappers/Levels/ScoreZone/SpawnableCollectable";
 import { ScoredButton } from "../../../fallguys/wrappers/ScoredButton";
 import { Logger } from "../../../utils/Logger";
+import { I18n } from "../../i18n/I18n";
 import { InGameUtils } from "../../utils/InGameUtils";
 
 export class TeleportManager {
@@ -29,7 +30,8 @@ export class TeleportManager {
 
     static teleportToFinish(): void {
         if (!InGameUtils.isPlayingAndCharacterExist()) {
-            // todo no character
+            Logger.debug("[TeleportManager::teleportToFinish] Game or character not ready");
+            Logger.toast(I18n.t("toasts.game.not_ready"), 0);
             return;
         }
 
@@ -44,13 +46,15 @@ export class TeleportManager {
             }
 
             Logger.debug(`[TeleportManager::teleportToFinish] No object`);
-            //Menu.toast(en.messages.no_finish, 0);
         }
+
+        Logger.toast(I18n.t("toasts.game.no_finish"), 0);
     }
 
     static teleportToScore(): void {
         if (!InGameUtils.isPlayingAndCharacterExist()) {
-            // todo no character
+            Logger.debug("[TeleportManager::teleportToScore] Game or character not ready");
+            Logger.toast(I18n.t("toasts.game.not_ready"), 0);
             return;
         }
 
@@ -60,6 +64,7 @@ export class TeleportManager {
             this.teleportTo(InGameUtils.localCharacter!, target, 1);
         } else {
             Logger.debug(`[TeleportManager::teleportToScore] No object`);
+            Logger.toast(I18n.t("toasts.game.no_score"), 0);
         }
     }
 

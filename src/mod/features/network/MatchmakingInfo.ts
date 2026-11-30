@@ -24,7 +24,7 @@ export class MatchmakingInfo {
         // payload example: {"payload":{"queuedPlayers":6,"state":"Queued"},"name":"StatusUpdate"}
         const payload = JSON.parse(content)?.payload;
         if (payload?.state === "Queued") {
-            Logger.toast(I18n.t("network_toasts.queued_players", payload.queuedPlayers.toString()));
+            Logger.toast(I18n.t("toasts.network.queued_players", payload.queuedPlayers.toString()));
         }
     }
 }

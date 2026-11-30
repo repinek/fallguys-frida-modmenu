@@ -33,8 +33,13 @@ export class MenuPopups {
 
         data.OnOptionSelectionModalClosed = Il2Cpp.delegate(System.ActionBoolInt, (pressed: boolean, selectedIndex: number) => {
             if (pressed) {
+                const platformWas = CatapultSpoof.targetPlatform;
                 const selectedPlatform = platforms[selectedIndex];
                 CatapultSpoof.platformPreference.save(selectedPlatform);
+
+                if (platformWas != selectedPlatform) {
+                    Logger.toast(I18n.t("toasts.menu.platform_changed"), 0);
+                }
             }
         });
 
@@ -58,7 +63,7 @@ export class MenuPopups {
             if (pressed) {
                 const selectedLocale = I18n.supportedLanguages[selectedIndex];
                 I18n.languagePreference.save(selectedLocale);
-                Logger.toast(I18n.t("menu.toasts.on_locale_changed", languageNames[selectedIndex]), 0);
+                Logger.toast(I18n.t("toasts.menu.on_locale_changed", languageNames[selectedIndex]), 0);
             }
         });
 
@@ -90,8 +95,8 @@ export class MenuPopups {
     static showChangelogPopup(changelogEntry: ChangelogEntry | undefined): void {
         const data = ModalMessageData.create();
 
-        const date = changelogEntry ? changelogEntry.date : I18n.t("update_utils.unknown_date");
-        const changelog = changelogEntry ? changelogEntry.changelog : I18n.t("update_utils.not_found");
+        const date = changelogEntry ? changelogEntry.date : I18n.t("toasts.update.unknown_date");
+        const changelog = changelogEntry ? changelogEntry.changelog : I18n.t("toasts.update.not_found");
 
         data.LocaliseOption = LocaliseOption.NotLocalised;
         data.Title = I18n.t("popups.changelog.title", ModPreferences.VERSION, date);
@@ -106,8 +111,8 @@ export class MenuPopups {
     static showUpdatePopup(version: string, changelogEntry: ChangelogEntry | null): void {
         const data = ModalMessageData.create();
 
-        const date = changelogEntry ? changelogEntry.date : I18n.t("update_utils.unknown_date");
-        const changelog = changelogEntry ? changelogEntry.changelog : I18n.t("update_utils.not_found");
+        const date = changelogEntry ? changelogEntry.date : I18n.t("toasts.update.unknown_date");
+        const changelog = changelogEntry ? changelogEntry.changelog : I18n.t("toasts.update.not_found");
 
         data.LocaliseOption = LocaliseOption.NotLocalised;
         data.Title = I18n.t("popups.update.title");

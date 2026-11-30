@@ -39,7 +39,7 @@ export class CatapultSpoof {
     static readonly PLATFORMS: string[] = ["android_ega", "ios_ega", "ps5", "xb1", "switch", "ports3_2"];
 
     private static clientDetails?: ClientDetails;
-    private static targetPlatform: string;
+    private static _targetPlatform: string;
 
     static readonly platformPreference: StringPreference = new StringPreference("platform");
 
@@ -50,7 +50,7 @@ export class CatapultSpoof {
         this.fetchClientDetails();
         // "android_ega" is default platform on android devices
         // so we keep that if nothing written in platformPreference
-        this.targetPlatform = this.platformPreference.read() ?? "android_ega";
+        this._targetPlatform = this.platformPreference.read() ?? "android_ega";
 
         //@ts-ignore
         CatapultServicesManager.method<Il2Cpp.Object>("BuildCatapultConfig").implementation = this.buildCatapultConfigHook;
@@ -72,9 +72,9 @@ export class CatapultSpoof {
         }
 
         // Spoof platform
-        if (CatapultSpoof.targetPlatform !== "android_ega") {
-            catapultConfig.field<Il2Cpp.String>("Platform").value = Il2Cpp.string(CatapultSpoof.targetPlatform);
-            Logger.debug(`[Catapult::BuildCatapultConfig] Modified platform to ${CatapultSpoof.targetPlatform}`);
+        if (CatapultSpoof._targetPlatform !== "android_ega") {
+            catapultConfig.field<Il2Cpp.String>("Platform").value = Il2Cpp.string(CatapultSpoof._targetPlatform);
+            Logger.debug(`[Catapult::BuildCatapultConfig] Modified platform to ${CatapultSpoof._targetPlatform}`);
         }
 
         // Spoof login and gateway server
@@ -147,6 +147,10 @@ export class CatapultSpoof {
         }
 
         Logger.warn(`[Catapult::fetchClientDetails] All mirrors failed, spoof won't be working`);
-        Logger.toast(I18n.t("network_toasts.signature_fetch_fail"), 1);
+        Logger.toast(I18n.t("toasts.network.signature_fetch_fail"), 1);
+    }
+
+    static get targetPlatform(): string {
+        return this._targetPlatform;
     }
 }

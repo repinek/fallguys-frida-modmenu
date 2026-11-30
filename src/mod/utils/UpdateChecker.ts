@@ -49,7 +49,7 @@ export class UpdateChecker {
             request.dispose();
             return entries.find(entry => entry?.scriptVersion === version);
         } catch (error) {
-            Logger.error(`[UpdateChecker::getChangelog] Failed to fetch the changelog for version ${version}: ${error}`);
+            this.logRequestFailure(`[UpdateChecker::getChangelog] Failed to fetch the changelog for version ${version}`, error);
             return undefined;
         }
     }

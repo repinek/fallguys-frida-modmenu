@@ -23,9 +23,9 @@ import { UICanvas } from "./mod/features/UICanvas";
 import { UwUify } from "./mod/features/UwUify";
 import { I18n } from "./mod/i18n/I18n";
 import { MenuBuilder } from "./mod/ui/MenuBuilder";
+import { MenuPopups } from "./mod/ui/MenuPopups";
 import { UpdateChecker } from "./mod/utils/UpdateChecker";
 import { Logger } from "./utils/Logger";
-import { MenuPopups } from "./mod/ui/MenuPopups";
 
 function logBanner(): void {
     const { VERSION, ENV, FOR_GAME_VERSION } = ModPreferences;
@@ -57,7 +57,7 @@ function initMod(): void {
             MenuPopups.showUpdatePopup(UpdateChecker.latestVersion, UpdateChecker.latestChangelog);
         }
     }).catch(error => {
-        Logger.errorThrow(error, "[initMod] Failed to show update popup")
+        Logger.error(`[initMod] Failed to show update popup: ${error}`);
     });
 
     // Init features
