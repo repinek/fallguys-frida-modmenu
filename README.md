@@ -72,10 +72,9 @@ For updates and announcements join our community in Discord:
 
 ### For developers
 
-- **Login Using Refresh Token** _(not included in release builds)_
 - **Spoof Login, Gateway and analytics server** _(requires script edit)_
 - **Show Unity Logs**
-- **Wrapper for In-Game Popup Manager**
+- **A lot of useful wrappers**
 
 ## 📦 Installation
 

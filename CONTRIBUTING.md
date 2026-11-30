@@ -157,45 +157,60 @@ These scripts build the agent into `./dist/agent.js` using Webpack:
 
 ## Project Structure
 
-**MAY BE OUTDATED**
-
 ```text
 fallguys-frida-modmenu/
-├── src/
-│   ├── index.ts                # Entry Point
+├── src
+│   ├── android                       # Everything related to Android Java 
+│   │   ├── AndroidUtils.ts
+│   │   └── Preference.ts
 │   │
-│   ├── core/                   # Module system
-│   │   ├── BaseModule.ts       # Abstract base class for all modules
-│   │   ├── ModuleManager.ts    # Module registration and initialization
-│   │   └── AssemblyHelper.ts   # Cached IL2CPP assemblies
+│   ├── engine                        # Everything related to Unity
+│   │   ├── wrappers                  # Wrappers for UnityEngine.* classes
+│   │   ├── AssemblyHelper.ts         # Manages IL2CPP assemblies
+│   │   ├── System.ts                 # Short hand to System.* classes
+│   │   ├── UnityLogger.ts
+│   │   └── UnityUtils.ts
 │   │
-│   ├── data/                   # Preferences, settings, defaults and layout
+│   ├── fallguys                      # Everything related to Fall Guys
+│   │   ├── wrappers                  # Wrappers for Fall Guys classes
+│   │   │   ├── FG.Common
+│   │   │   ├── FGClient
+│   │   │   └── Levels
+│   │   └── LocalisedStringsHook.ts   # Hook (patch) for in-game localised strings
 │   │
-│   ├── i18n/                   # Internationalization
-│   │   └── localization/       # JSON translation files (en.json, ru.json)
+│   ├── mod                           # Everything related to mod
+│   │   ├── data                      # Mod config, constants, etc...
+│   │   │   ├── Constants.ts
+│   │   │   ├── LayoutConfig.ts
+│   │   │   ├── ModPreferences.ts
+│   │   │   └── ModSettings.ts
+│   │   ├── features                  # Features logic
+│   │   │   ├── network
+│   │   │   ├── player
+│   │   │   └── rounds
+│   │   ├── i18n                      # Internationalization system
+│   │   │   ├── localization          # JSON Translations Files
+│   │   │   └── I18n.ts
+│   │   ├── ui                        # Mod UI
+│   │   │   ├── MenuBuilder.ts
+│   │   │   ├── MenuPopups.ts
+│   │   │   ├── MenuTabs.ts
+│   │   │   └── MenuUtils.ts
+│   │   └── utils
+│   │       ├── InGameUtils.ts
+│   │       └── UpdateChecker.ts      # Updater
+│   ├── utils
+│   │   └── Logger.ts
 │   │
-│   ├── logger/                 # Logger and Unity log redirect
-│   │
-│   ├── modules/                # Mod features
-│   │   ├── game/
-│   │   ├── network/
-│   │   ├── player/
-│   │   ├── rounds/
-│   │   └── visuals/
-│   │
-│   ├── ui/
-│   │   ├── menu/               # Menu construction (frida-java-menu)
-│   │   └── popup/              # Wrapper for the in-game popup manager
-│   │
-│   └── utils/                  # Java and Unity helpers
+│   └── index.ts                      # Entry point
 │
-├── objection.cfg.json          # Frida gadget config (script mode)
-├── eslint.config.mts
-├── flake.nix
-├── package.json
-├── requirements.txt
-├── tsconfig.json
-└── webpack.config.mts
+├── eslint.config.mts             # ESLint configuration
+├── flake.nix                     # Nix development shell
+├── objection.cfg.json            # Objection configuration
+├── package.json                  # Node.js dependencies & scripts
+├── requirements.txt              # Python dependencies
+├── tsconfig.json                 # TypeScript configuration
+└── webpack.config.mts            # Webpack configuration
 ```
 
 ## Pull Request Process
