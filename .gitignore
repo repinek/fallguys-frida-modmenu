@@ -22,3 +22,6 @@ com.Mediatonic.FallGuys_client
 
 # Nix Flake
 .direnv/
+
+# Agents
+AGENTS.md
