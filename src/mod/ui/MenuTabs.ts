@@ -245,7 +245,7 @@ export class MenuTabs {
         add(
             layout.seekbar(I18n.t("menu.functions.custom_resolution"), 100, 1, (value: number) => {
                 ModSettings.resolutionScale = value / 100;
-                GraphicsManager.changeResolutionScale();
+                MenuUtils.run(() => GraphicsManager.changeResolutionScale())(); // call this function!
             })
         );
 

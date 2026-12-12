@@ -1,6 +1,8 @@
 import { AssemblyHelper } from "../../engine/AssemblyHelper";
 import { Camera } from "../../engine/wrappers/Camera";
+import { UEObject } from "../../engine/wrappers/Object";
 import { GlobalGameStateClient } from "../../fallguys/wrappers/FGClient/GlobalGameStateClient";
+import { ResolutionScaling } from "../../fallguys/wrappers/ResolutionScaling";
 import { Logger } from "../../utils/Logger";
 import { ModSettings } from "../data/ModSettings";
 
@@ -53,18 +55,24 @@ export class GraphicsManager {
         return this.method<void>("set_fieldOfView", 1).invoke(value);
     }
 
+    /** Wrapper over  */
     static changeResolutionScale(): void {
-        if (!this.GraphicsSettingsInstance) {
-            return;
-        }
+        if (!this.GraphicsSettingsInstance) return;
 
-        /*
-        i wanted to make this value changeable in the game, but unfortunately
-        calling ResolutionScaling::UpdateResolutionScaleStatus() just crashes the game for now.
-        UPD: IS IT CUZ WRONG THREAD?
-        */
-        Logger.debug("Changing resolution scale to:", ModSettings.resolutionScale);
-        this.GraphicsSettingsInstance.method("set_ResolutionScale", 1).invoke(ModSettings.resolutionScale);
+        const scale = ModSettings.resolutionScale;
+        this.GraphicsSettingsInstance.method<void>("set_ResolutionScale", 1).invoke(scale);
+
+        // prettier-ignore
+        const instances = Array.from(
+            UEObject.findObjectsOfType(ResolutionScaling.class.type.object, false),
+            object => new ResolutionScaling(object)
+        );
+
+        if (instances.length > 0) {
+            const instance = instances[0];
+            instance.currentScaleFactor = scale;
+            instance.updateResolutionScaleStatus();
+        }
     }
 
     /** Wrapper over TouchSettings::showPlayerNames and SaveSettings() */
