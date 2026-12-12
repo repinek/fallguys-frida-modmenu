@@ -1,0 +1,30 @@
+name: Build fallguys-frida-modmenu script
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Nix
+        uses: DeterminateSystems/determinate-nix-action@v3
+
+      - name: Build script
+        run: nix develop --command bash -c "npm ci && npm run build"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          # Or it's should be with .zip? idk
+          name: agent
+          path: dist/agent.js
