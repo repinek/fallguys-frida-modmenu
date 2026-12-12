@@ -35,7 +35,6 @@
         buildInputs = with pkgs; [
           nodejs
           python314
-          python314Packages.pip
           jre
           apksigner
           androidenv.androidPkgs.platform-tools

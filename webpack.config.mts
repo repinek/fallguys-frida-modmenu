@@ -48,6 +48,11 @@ export default function (env: WebpackEnv = {}): Configuration {
                     include: path.resolve(import.meta.dirname, "src"),
                     use: [{ loader: "ts-loader" }, { loader: "ifdef-loader", options: ifdefOptions }]
                 },
+                // workaround / patch see patch-java-bridge.cjs
+                {
+                    test: /[\\/]frida-java-bridge[\\/]lib[\\/]class-factory\.js$/,
+                    use: [{ loader: path.resolve(import.meta.dirname, "patch-java-bridge.cjs") }]
+                },
                 // Required by menu
                 {
                     test: /\.m?js$/,
