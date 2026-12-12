@@ -1,5 +1,10 @@
 [
     {
+        "scriptVersion": "5.0.0",
+        "date": "12.12.2026",
+        "changelog": "Refactor update\n\n[+] Features & fixes:\n- Always show Perfect Match tiles\n- Resolution changes apply immediately\n- Player name visibility is saved\n- Improved teleports, no cooldown\n\n[*] Technical:\n- Updated for Fall Guys 21.3.3\n- Another refactor\n- Removed refresh token login"
+    },
+    {
         "scriptVersion": "4.00",
         "date": "15.08.2026",
         "changelog": "Technical refactor update\n\n[*] Frida 17 migration\n[*] Build and configuration cleanup\n[*] Stability fixes"
