@@ -40,22 +40,23 @@ export class PopupManager {
         this.PopupInteractionType = AssemblyHelper.MTFGClient.class("FGClient.UI.PopupInteractionType");
 
         const ShortcutExtensions = AssemblyHelper.DOTween.class("DG.Tweening.ShortcutExtensions");
+
+        // DG.Tweening.Core.TweenerCore<UnityEngine.Vector3, UnityEngine.Vector3, DG.Tweening.Plugins.Options.VectorOptions> DOScale(UnityEngine.Transform target, UnityEngine.Vector3 endValue, float duration);
         // @ts-ignore
-        ShortcutExtensions.method("DOScale", 3).implementation = this.doScaleHook;
+        ShortcutExtensions.method<Il2Cpp.Object>("DOScale", 3).implementation = this.doScaleHook;
 
         Logger.info(`[PopupManager::init] Initialized`);
     }
 
     // TODO: return type
     // It's a bad implementation, but idk. Not always working!
-    private static doScaleHook(this: Il2Cpp.Object, transform: Il2Cpp.Object, endValueVector3: Il2Cpp.ValueType, duration: number) {
-        // Logger.hook("DOScale called with args:", transform, endValueVector3, duration);
+    private static doScaleHook(this: Il2Cpp.Object, transform: Il2Cpp.Object, endValue: Il2Cpp.ValueType, duration: number): Il2Cpp.Object {
         if (PopupManager.waitingForScaling) {
             const scale = PopupManager.scale;
-            endValueVector3 = Vector3.create(scale, scale, scale);
+            endValue = Vector3.create(scale, scale, scale);
         }
 
-        return this.method("DOScale", 3).invoke(transform, endValueVector3, duration);
+        return this.method<Il2Cpp.Object>("DOScale", 3).invoke(transform, endValue, duration);
     }
 
     static show(ModalMessageData: ModalMessageData, scale?: number): void;
