@@ -50,7 +50,7 @@
             "fgdebug": "Показать FGDebug",
             "disable_analytics": "Отключить телеметрию",
             "queued_players": "Показывать кол-во игроков в подборе",
-            "custom_resolution": "Свое разрешение (применится в след. раунде): {0}%",
+            "custom_resolution": "Свое разрешение: {0}%",
             "game_details": "Информация о раунде",
             "server_details": "Показать и скопировать инфо о сервере",
             "uwuify": "Режим UwUify",

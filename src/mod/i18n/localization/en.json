@@ -50,7 +50,7 @@
             "fgdebug": "Display FGDebug",
             "disable_analytics": "Disable Analytics",
             "queued_players": "Show Number of Queued Players",
-            "custom_resolution": "Custom Resolution (will apply in next round): {0}%",
+            "custom_resolution": "Custom Resolution: {0}%",
             "game_details": "Show Game Details",
             "server_details": "Show and Copy Server Details",
             "uwuify": "UwUify Mode",
