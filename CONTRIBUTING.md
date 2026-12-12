@@ -70,7 +70,15 @@ java -jar APKEditor.jar d -i data/Fall_Guys_<VERSION>.apk -o data/edited
 
 # add to AndroidManifest.xml:
 #   <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
-# change package to com.Mediatonic.FallGuys_client.modmenu
+# 
+# If you want to change package to com.Mediatonic.FallGuys_client.modmenu (optional)
+# 1. Edit AndroidMainfest.xml:
+#   package="com.Mediatonic.FallGuys_client.modmenu"
+#   android:authorities="com.Mediatonic.FallGuys_client.modmenu.androidx-startup">
+# 2. Edit resources/package_1/res/package.json
+#   "package_name": "com.Mediatonic.FallGuys_client.modmenu",
+# 3. Edit resources/package_1/res/values/public.xml
+#   <resources package="com.Mediatonic.FallGuys_client.modmenu" id="0x7f">
 java -jar APKEditor.jar b -i data/edited -o data/Fall_Guys_<VERSION>_perm.apk
 ```
 
