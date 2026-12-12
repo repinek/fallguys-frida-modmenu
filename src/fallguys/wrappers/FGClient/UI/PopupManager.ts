@@ -48,7 +48,6 @@ export class PopupManager {
         Logger.info(`[PopupManager::init] Initialized`);
     }
 
-    // TODO: return type
     // It's a bad implementation, but idk. Not always working!
     private static doScaleHook(this: Il2Cpp.Object, transform: Il2Cpp.Object, endValue: Il2Cpp.ValueType, duration: number): Il2Cpp.Object {
         if (PopupManager.waitingForScaling) {
