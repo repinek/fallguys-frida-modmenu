@@ -196,9 +196,10 @@ export class MenuTabs {
         add(utility);
 
         add(
-            layout.button(I18n.t("menu.functions.view_names"), () => {
-                GraphicsManager.toggleNames();
-            })
+            layout.button(
+                I18n.t("menu.functions.view_names"),
+                MenuUtils.run(() => GraphicsManager.toggleNames())
+            )
         );
 
         add(

@@ -1,16 +1,14 @@
 import { AssemblyHelper } from "../../engine/AssemblyHelper";
+import { Camera } from "../../engine/wrappers/Camera";
+import { GlobalGameStateClient } from "../../fallguys/wrappers/FGClient/GlobalGameStateClient";
 import { Logger } from "../../utils/Logger";
 import { ModSettings } from "../data/ModSettings";
 
 export class GraphicsManager {
     private static GraphicsSettingsInstance: Il2Cpp.Class | Il2Cpp.Object | Il2Cpp.ValueType;
 
-    private static get_ShowNames: Il2Cpp.Method;
-    private static SetShowPlayerNamesByDefault: Il2Cpp.Method;
-
     static init(): void {
         const GraphicsSettings = AssemblyHelper.MTFGClient.class("FGClient.GraphicsSettings");
-        const Camera = AssemblyHelper.CoreModule.class("UnityEngine.Camera");
 
         // What a nightmare, but it's the only valid option here
         GraphicsSettings.method<number>("get_TargetFrameRate").implementation = this.getFramerateHook;
@@ -20,12 +18,9 @@ export class GraphicsManager {
         GraphicsSettings.method<number>("get_ResolutionScale").implementation = this.getResolutionHook;
         // @ts-ignore
         GraphicsSettings.method<void>("set_ResolutionScale", 1).implementation = this.setResolutionHook;
-        // @ts-ignore
-        Camera.method("set_fieldOfView", 1).implementation = this.setFovHook;
 
-        const PlayerInfoHUDBase = AssemblyHelper.MTFGClient.class("FGClient.PlayerInfoHUDBase");
-        this.get_ShowNames = PlayerInfoHUDBase.method<boolean>("get_ShowNames");
-        this.SetShowPlayerNamesByDefault = PlayerInfoHUDBase.method<void>("SetShowPlayerNamesByDefault", 1);
+        // @ts-ignore
+        Camera.class.method("set_fieldOfView", 1).implementation = this.setFovHook;
 
         Logger.info("[GraphicsManager::init] Initialized");
     }
@@ -72,14 +67,12 @@ export class GraphicsManager {
         this.GraphicsSettingsInstance.method("set_ResolutionScale", 1).invoke(ModSettings.resolutionScale);
     }
 
-    /**
-     * Wrapper over PlayerInfoHUDBase::SetShowPlayerNamesByDefault
-     *
-     * Reads state from PlayerInfoHUDBase::get_ShowNames
-     */
-    // TODO: maybe I need to actually change state of it?
+    /** Wrapper over TouchSettings::showPlayerNames and SaveSettings() */
     static toggleNames(): void {
-        const shouldShowPlayerNames = this.get_ShowNames.invoke() as boolean;
-        this.SetShowPlayerNamesByDefault.invoke(!shouldShowPlayerNames);
+        const touchSettings = GlobalGameStateClient.instance?.playerProfile.touchSettings;
+        if (touchSettings) {
+            touchSettings.showPlayerNames = !touchSettings.showPlayerNames;
+            touchSettings.saveSettings();
+        }
     }
 }
